@@ -78,6 +78,9 @@ function renderHaiku(lines, mood) {
     if (i < lines.length - 1) {
       const div = document.createElement("div");
       div.className = "divider";
+      const dot = document.createElement("span");
+      dot.className = "divider-dot";
+      div.appendChild(dot);
       card.appendChild(div);
     }
 
@@ -93,13 +96,13 @@ function renderHaiku(lines, mood) {
   // Copy button
   const copyBtn = document.createElement("button");
   copyBtn.className = "copy-btn";
-  copyBtn.textContent = "Copier le haïku";
+  copyBtn.innerHTML = '<span class="copy-icon">⎘</span> Copier le haïku';
   copyBtn.addEventListener("click", () => {
     navigator.clipboard.writeText(lines.join("\n")).then(() => {
-      copyBtn.textContent = "Copié !";
+      copyBtn.innerHTML = '<span class="copy-icon">✓</span> Copié !';
       copyBtn.classList.add("copied");
       setTimeout(() => {
-        copyBtn.textContent = "Copier le haïku";
+        copyBtn.innerHTML = '<span class="copy-icon">⎘</span> Copier le haïku';
         copyBtn.classList.remove("copied");
       }, 2000);
     });
