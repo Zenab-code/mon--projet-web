@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kabimat Leader Center – Devenez un Leader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & tokens ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:   #F5A623;
+      --gold2:  #FFD166;
+      --dark:   #0D0D0D;
+      --dark2:  #161616;
+      --dark3:  #1E1E1E;
+      --text:   #F0EDE8;
+      --muted:  #9E9E9E;
+      --accent: #E84855;
+      --green:  #06D6A0;
+      --radius: 16px;
+      --ease:   cubic-bezier(.25,.8,.25,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── Utility ── */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245,166,35,.15);
+      border: 1px solid rgba(245,166,35,.35);
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      overflow: hidden;
+    }
+
+    /* animated gradient orbs */
+    .hero::before, .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: .45;
+      animation: pulse 6s ease-in-out infinite alternate;
+    }
+    .hero::before {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, var(--gold) 0%, transparent 70%);
+      top: -120px; left: -120px;
+    }
+    .hero::after {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      bottom: -80px; right: -80px;
+      animation-delay: 3s;
+    }
+    @keyframes pulse {
+      from { transform: scale(1); opacity: .35; }
+      to   { transform: scale(1.15); opacity: .55; }
+    }
+
+    .hero-badge { margin-bottom: 24px; animation: fadeUp .6s var(--ease) both; }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.4rem, 8vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      position: relative;
+      animation: fadeUp .7s .1s var(--ease) both;
+    }
+    .hero h1 span { color: var(--gold); }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.6;
+      animation: fadeUp .7s .2s var(--ease) both;
+    }
+
+    .hero-cta {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      animation: fadeUp .7s .3s var(--ease) both;
+    }
+
+    .btn-primary, .btn-ghost {
+      padding: 15px 34px;
+      border-radius: 100px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #000;
+      box-shadow: 0 8px 32px rgba(245,166,35,.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px rgba(245,166,35,.55);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid rgba(255,255,255,.2);
+    }
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    /* scrolling ticker */
+    .ticker-wrap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      overflow: hidden;
+      background: var(--gold);
+      padding: 10px 0;
+    }
+    .ticker {
+      display: flex;
+      gap: 60px;
+      white-space: nowrap;
+      animation: ticker 20s linear infinite;
+    }
+    .ticker span {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      color: #000;
+      text-transform: uppercase;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTION WRAPPER ── */
+    section { padding: 80px 24px; max-width: 1100px; margin: 0 auto; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .section-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      margin-top: 14px;
+    }
+    .section-header p {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    /* ── TIMELINE / AD STORYBOARD ── */
+    .timeline { position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), var(--accent), var(--green));
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 1fr 48px 1fr;
+      gap: 0 24px;
+      margin-bottom: 48px;
+      align-items: center;
+    }
+    .tl-item:nth-child(odd) .tl-card  { grid-column: 1; grid-row: 1; }
+    .tl-item:nth-child(odd) .tl-dot   { grid-column: 2; grid-row: 1; }
+    .tl-item:nth-child(odd) .tl-time  { grid-column: 3; grid-row: 1; }
+    .tl-item:nth-child(even) .tl-time { grid-column: 1; grid-row: 1; text-align: right; }
+    .tl-item:nth-child(even) .tl-dot  { grid-column: 2; grid-row: 1; }
+    .tl-item:nth-child(even) .tl-card { grid-column: 3; grid-row: 1; }
+
+    .tl-dot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--dark3);
+      border: 2px solid var(--gold);
+      font-size: 1.3rem;
+      justify-self: center;
+    }
+
+    .tl-time {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--gold);
+      padding: 0 8px;
+    }
+
+    .tl-card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .tl-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.5);
+    }
+    .tl-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--gold2);
+    }
+    .tl-card p {
+      font-size: .9rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .tl-card .overlay-text {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: rgba(245,166,35,.1);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--gold2);
+    }
+
+    /* ── MODULES GRID ── */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .module-card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      transition: transform .25s var(--ease), border-color .25s;
+    }
+    .module-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold);
+    }
+    .module-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .module-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .module-card p {
+      font-size: .875rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── FEATURES ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .feature-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .feature-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(245,166,35,.12);
+      border-radius: 12px;
+    }
+    .feature-text h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: .95rem;
+      margin-bottom: 4px;
+    }
+    .feature-text p {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: linear-gradient(135deg, #1a1200 0%, #291a00 50%, #1a0a00 100%);
+      border-top: 1px solid rgba(245,166,35,.2);
+      border-bottom: 1px solid rgba(245,166,35,.2);
+      padding: 80px 24px;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+    }
+    .cta-band h2 span { color: var(--gold); }
+    .cta-band p {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-left: auto; margin-right: auto;
+      line-height: 1.6;
+    }
+    .cta-band .btn-primary { margin-top: 36px; font-size: 1.1rem; padding: 18px 44px; }
+
+    /* ── LIMITED SEATS BADGE ── */
+    .seats-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232,72,85,.15);
+      border: 1px solid rgba(232,72,85,.4);
+      color: #ff8a93;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-top: 24px;
+    }
+    .seats-badge::before {
+      content: '';
+      display: block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: blink 1.2s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50% { opacity: .2; }
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    footer strong { color: var(--gold); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* scroll-reveal via IntersectionObserver */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      .timeline::before { left: 24px; }
+      .tl-item {
+        grid-template-columns: 48px 1fr;
+        grid-template-rows: auto auto;
+      }
+      .tl-item:nth-child(odd) .tl-card,
+      .tl-item:nth-child(even) .tl-card  { grid-column: 2; grid-row: 1; }
+      .tl-item:nth-child(odd) .tl-dot,
+      .tl-item:nth-child(even) .tl-dot   { grid-column: 1; grid-row: 1; }
+      .tl-item:nth-child(odd) .tl-time,
+      .tl-item:nth-child(even) .tl-time  { grid-column: 2; grid-row: 2; text-align: left; padding-left: 0; color: var(--muted); font-size: .78rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <div class="hero-badge"><span class="tag">🎓 Kabimat Leader Center</span></div>
+    <h1>Devenez un <span>Leader</span></h1>
+    <p class="hero-sub">Propulsez votre carrière ou votre business au niveau supérieur avec nos formations certifiantes dans un cadre moderne et climatisé.</p>
+    <div class="hero-cta">
+      <a href="#inscription" class="btn-primary">📅 Réserver ma place</a>
+      <a href="#formations" class="btn-ghost">Découvrir les modules</a>
+    </div>
+
+    <!-- scrolling ticker -->
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span>💻 Informatique</span>
+        <span>📈 Marketing Digital</span>
+        <span>💼 Entrepreneuriat</span>
+        <span>📊 Comptabilité Informatisée</span>
+        <span>✨ Cadre Climatisé</span>
+        <span>🎓 Experts du Terrain</span>
+        <span>💻 Informatique</span>
+        <span>📈 Marketing Digital</span>
+        <span>💼 Entrepreneuriat</span>
+        <span>📊 Comptabilité Informatisée</span>
+        <span>✨ Cadre Climatisé</span>
+        <span>🎓 Experts du Terrain</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STORYBOARD / TIMELINE ══ -->
+  <section>
+    <div class="section-header reveal">
+      <span class="tag">🎬 Script Publicitaire</span>
+      <h2>Structure du Spot Vidéo</h2>
+      <p>Format vertical 9:16 · ~25 secondes · TikTok &amp; Facebook Ads</p>
+    </div>
+
+    <div class="timeline">
+
+      <!-- Scène 1 -->
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <h3>Accroche – Tableau blanc</h3>
+          <p>Plan sur le tableau blanc qui recule pour dévoiler la salle de classe. Voix-off : <em>"Prêt à propulser votre carrière ou votre business au niveau supérieur ?"</em></p>
+          <div class="overlay-text">"Envie de booster vos compétences ?" 🚀</div>
+        </div>
+        <div class="tl-dot">🎥</div>
+        <div class="tl-time">00:00 – 00:03</div>
+      </div>
+
+      <!-- Scène 2 -->
+      <div class="tl-item reveal">
+        <div class="tl-time">00:03 – 00:08</div>
+        <div class="tl-dot">🔊</div>
+        <div class="tl-card">
+          <h3>Drop du Beat – Salle tables bois</h3>
+          <p>Transition rapide vers la salle aux tables en bois. Voix-off : <em>"Maîtrisez l'informatique de base à avancée, et dominez le Marketing Digital."</em></p>
+          <div class="overlay-text">💻 Informatique &nbsp;|&nbsp; 📈 Marketing Digital</div>
+        </div>
+      </div>
+
+      <!-- Scène 3 -->
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <h3>Salle de réunion en U</h3>
+          <p>Coupe rythmée vers la grande salle moderne. Voix-off : <em>"Devenez un expert en Comptabilité Informatisée et structurez vos projets grâce à nos modules en Entrepreneuriat."</em></p>
+          <div class="overlay-text">💼 Entrepreneuriat &nbsp;|&nbsp; 📊 Comptabilité Informatisée</div>
+        </div>
+        <div class="tl-dot">🏢</div>
+        <div class="tl-time">00:08 – 00:13</div>
+      </div>
+
+      <!-- Scène 4 -->
+      <div class="tl-item reveal">
+        <div class="tl-time">00:13 – 00:18</div>
+        <div class="tl-dot">❄️</div>
+        <div class="tl-card">
+          <h3>Plan large – Cadre premium</h3>
+          <p>Plan large mettant en avant le cadre climatisé et professionnel. Voix-off : <em>"Apprenez dans des conditions premium, avec des experts du terrain et un accompagnement garanti."</em></p>
+          <div class="overlay-text">"Cadre Moderne &amp; Climatisé" ✨</div>
+        </div>
+      </div>
+
+      <!-- Scène 5 -->
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <h3>Packshot – Écran de fin</h3>
+          <p>Zoom léger vers la sortie ou écran aux couleurs du centre. Voix-off : <em>"Les places sont limitées. Rejoignez Kabimat Leader Center dès aujourd'hui et construisez votre succès !"</em></p>
+          <div class="overlay-text">📅 Inscriptions Ouvertes ! &nbsp;👇 Cliquez ici pour réserver 👇</div>
+        </div>
+        <div class="tl-dot">🏆</div>
+        <div class="tl-time">00:18 – 00:25</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ MODULES ══ -->
+  <section id="formations" style="background: var(--dark2); max-width: 100%; padding: 80px 24px;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div class="section-header reveal">
+        <span class="tag">📚 Nos Formations</span>
+        <h2>4 Modules Clés pour Réussir</h2>
+        <p>Des programmes conçus par des experts du terrain, adaptés au marché actuel.</p>
+      </div>
+      <div class="modules-grid">
+        <div class="module-card reveal">
+          <span class="module-icon">💻</span>
+          <h3>Informatique</h3>
+          <p>De la prise en main des outils bureautiques jusqu'aux logiciels avancés — Excel, Word, PowerPoint, et plus.</p>
+        </div>
+        <div class="module-card reveal">
+          <span class="module-icon">📈</span>
+          <h3>Marketing Digital</h3>
+          <p>Réseaux sociaux, publicité en ligne, SEO, création de contenu — dominez le digital et développez votre audience.</p>
+        </div>
+        <div class="module-card reveal">
+          <span class="module-icon">💼</span>
+          <h3>Entrepreneuriat</h3>
+          <p>Business plan, gestion de projet, leadership et stratégie — structurez votre vision et passez à l'action.</p>
+        </div>
+        <div class="module-card reveal">
+          <span class="module-icon">📊</span>
+          <h3>Comptabilité Informatisée</h3>
+          <p>Maîtrisez les logiciels comptables professionnels et gérez vos finances avec rigueur et efficacité.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ WHY US ══ -->
+  <section>
+    <div class="section-header reveal">
+      <span class="tag">⭐ Pourquoi nous choisir</span>
+      <h2>Des Conditions Premium</h2>
+      <p>Un environnement pensé pour maximiser votre apprentissage.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item reveal">
+        <div class="feature-icon">❄️</div>
+        <div class="feature-text">
+          <h4>Cadre Climatisé</h4>
+          <p>Des salles modernes, lumineuses et climatisées pour un confort optimal tout au long de la formation.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-icon">🎓</div>
+        <div class="feature-text">
+          <h4>Experts du Terrain</h4>
+          <p>Nos formateurs sont des professionnels actifs qui partagent une expérience concrète et applicable immédiatement.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-icon">🤝</div>
+        <div class="feature-text">
+          <h4>Accompagnement Garanti</h4>
+          <p>Suivi personnalisé avant, pendant et après la formation pour vous assurer d'atteindre vos objectifs.</p>
+        </div>
+      </div>
+      <div class="feature-item reveal">
+        <div class="feature-icon">📱</div>
+        <div class="feature-text">
+          <h4>Format Intensif &amp; Pratique</h4>
+          <p>Des sessions conçues pour aller droit à l'essentiel, avec des exercices pratiques à chaque module.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <div class="cta-band" id="inscription">
+    <div class="reveal">
+      <span class="tag">📅 Inscriptions Ouvertes</span>
+      <h2 style="margin-top:16px;">Construisez votre <span>Succès</span> dès Aujourd'hui</h2>
+      <p>Les places sont limitées. Ne manquez pas cette opportunité de transformer votre avenir professionnel.</p>
+      <div class="seats-badge">Places limitées — Agissez maintenant</div>
+      <br />
+      <a href="https://wa.me/" class="btn-primary">👇 Réserver ma place sur WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <strong>Kabimat Leader Center</strong> &nbsp;·&nbsp; Formation professionnelle &amp; développement des compétences<br />
+    <span style="opacity:.5; font-size:.8rem; display:block; margin-top:8px;">© 2025 Kabimat Leader Center. Tous droits réservés.</span>
+  </footer>
+
+  <script>
+    // Scroll-reveal via IntersectionObserver
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
