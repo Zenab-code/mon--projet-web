@@ -6,7 +6,11 @@
   <title>Générateur de Haïkus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense — remplacer ca-pub-XXXXXXXXXXXXXXXX par votre ID éditeur -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,6 +18,7 @@
     :root {
       --bg:        #13111a;
       --surface:   #1e1a2e;
+      --surface2:  #221d35;
       --border:    rgba(255,255,255,.08);
       --border-hi: rgba(178,145,255,.45);
       --text:      #ede9f5;
@@ -21,6 +26,7 @@
       --accent:    #b291ff;
       --accent2:   #f0a8c8;
       --green:     #6ee7b7;
+      --gold:      #f5c842;
       --glow:      rgba(178,145,255,.18);
     }
 
@@ -30,20 +36,28 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', sans-serif;
-      padding: 2.5rem 1.5rem;
-      /* subtle radial glow at top */
+      padding: 0;
       background-image:
-        radial-gradient(ellipse 60% 40% at 50% -10%, rgba(178,145,255,.12) 0%, transparent 70%);
+        radial-gradient(ellipse 60% 40% at 50% 0%, rgba(178,145,255,.10) 0%, transparent 60%);
+    }
+
+    /* ── Main wrapper ── */
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2.5rem 1.5rem 4rem;
+      width: 100%;
     }
 
     /* ── Header ── */
     .header {
       text-align: center;
       margin-bottom: 3rem;
+      margin-top: 2rem;
     }
 
     .header-kana {
@@ -123,7 +137,7 @@
     #genBtn:hover  { opacity: .9; box-shadow: 0 6px 28px rgba(124,85,232,.5); }
     #genBtn:active { transform: scale(.96); }
 
-    /* ── Card ── */
+    /* ── Haiku card ── */
     .haiku-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -261,6 +275,363 @@
       padding: .5rem 0;
     }
 
+    /* ── Section separator ── */
+    .section-sep {
+      width: 100%;
+      max-width: 480px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-hi), transparent);
+      margin: 2.5rem 0;
+      opacity: .35;
+    }
+
+    /* ── Section eyebrow label ── */
+    .section-eyebrow {
+      font-size: .65rem;
+      letter-spacing: .35em;
+      color: var(--accent);
+      text-transform: uppercase;
+      opacity: .7;
+      margin-bottom: .9rem;
+      text-align: center;
+    }
+
+    /* ══════════════════════════════════════════
+       MONETISATION 2 — ADSENSE
+       ══════════════════════════════════════════ */
+    .ad-slot {
+      width: 100%;
+      max-width: 728px;
+      background: rgba(255,255,255,.02);
+      border: 1px dashed rgba(255,255,255,.06);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 90px;
+      overflow: hidden;
+      position: relative;
+    }
+    .ad-slot--top {
+      max-width: 100%;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+    }
+    .ad-slot--bottom {
+      margin-top: 1rem;
+    }
+    .ad-label {
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      font-size: .58rem;
+      letter-spacing: .1em;
+      color: var(--muted);
+      opacity: .4;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    /* ══════════════════════════════════════════
+       MONETISATION 1 — FORMATION
+       ══════════════════════════════════════════ */
+    .formation-section {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .formation-card {
+      background: linear-gradient(135deg, #1e1835 0%, #261d42 50%, #1e1a2e 100%);
+      border: 1px solid var(--border-hi);
+      border-radius: 20px;
+      padding: 2.2rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 60px rgba(178,145,255,.12),
+        0 24px 60px rgba(0,0,0,.4);
+    }
+
+    .formation-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(178,145,255,.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .formation-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(178,145,255,.2), rgba(240,168,200,.15));
+      border: 1px solid var(--border-hi);
+      border-radius: 30px;
+      font-size: .65rem;
+      letter-spacing: .2em;
+      padding: .3rem 1rem;
+      color: var(--accent2);
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+    }
+
+    .formation-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.7rem;
+      line-height: 1.25;
+      letter-spacing: .04em;
+      margin-bottom: .8rem;
+      background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .formation-desc {
+      font-size: .85rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+      max-width: 320px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .formation-features {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.6rem;
+    }
+
+    .formation-feat {
+      font-size: .72rem;
+      font-weight: 400;
+      color: var(--green);
+      letter-spacing: .04em;
+      display: flex;
+      align-items: center;
+      gap: .3rem;
+    }
+
+    .feat-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      opacity: .7;
+      flex-shrink: 0;
+    }
+
+    .formation-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #7c55e8 0%, #b291ff 100%);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      padding: .85rem 2rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 6px 24px rgba(124,85,232,.4);
+      margin-bottom: .9rem;
+    }
+    .formation-btn:hover {
+      opacity: .9;
+      box-shadow: 0 8px 32px rgba(124,85,232,.6);
+      transform: translateY(-1px);
+    }
+
+    .formation-price {
+      display: block;
+      font-size: .72rem;
+      color: var(--muted);
+      letter-spacing: .06em;
+    }
+
+    /* ══════════════════════════════════════════
+       MONETISATION 3 — AFFILIATION
+       ══════════════════════════════════════════ */
+    .tools-section {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+    }
+
+    .tool-card {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: .9rem 1.1rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color .25s, background .25s, transform .2s;
+    }
+    .tool-card:hover {
+      border-color: var(--border-hi);
+      background: var(--surface2);
+      transform: translateY(-2px);
+    }
+
+    .tool-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: .95rem;
+      flex-shrink: 0;
+    }
+    .tool-icon--notion  { background: #fff; color: #000; }
+    .tool-icon--canva   { background: #00c4cc; color: #fff; }
+    .tool-icon--gumroad { background: #ff90e8; color: #000; }
+    .tool-icon--beehiiv { background: #f5e642; color: #000; font-size: .8rem; }
+
+    .tool-info { flex: 1; min-width: 0; }
+
+    .tool-name {
+      font-size: .82rem;
+      font-weight: 400;
+      letter-spacing: .02em;
+      margin-bottom: .15rem;
+    }
+
+    .tool-desc {
+      font-size: .67rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .tool-arrow {
+      font-size: .8rem;
+      color: var(--accent);
+      opacity: .5;
+      flex-shrink: 0;
+    }
+
+    .affiliate-note {
+      font-size: .63rem;
+      color: var(--muted);
+      opacity: .4;
+      text-align: center;
+      margin-top: .7rem;
+      letter-spacing: .05em;
+    }
+
+    /* ══════════════════════════════════════════
+       MONETISATION 4 — SPONSORING
+       ══════════════════════════════════════════ */
+    .sponsor-section {
+      width: 100%;
+      max-width: 480px;
+    }
+
+    .sponsor-card {
+      background: linear-gradient(135deg, rgba(245,200,66,.05) 0%, rgba(240,168,200,.04) 100%);
+      border: 1px solid rgba(245,200,66,.2);
+      border-radius: 16px;
+      padding: 1.6rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sponsor-card::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      left: -40px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,200,66,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .sponsor-logo-area {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(245,200,66,.1);
+      border: 1px solid rgba(245,200,66,.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.3rem;
+    }
+
+    .sponsor-text { flex: 1; }
+
+    .sponsor-label {
+      font-size: .6rem;
+      letter-spacing: .3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      opacity: .7;
+      margin-bottom: .3rem;
+    }
+
+    .sponsor-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: .05em;
+      margin-bottom: .25rem;
+    }
+
+    .sponsor-desc {
+      font-size: .71rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .sponsor-cta {
+      background: rgba(245,200,66,.1);
+      border: 1px solid rgba(245,200,66,.3);
+      border-radius: 10px;
+      color: var(--gold);
+      font-family: 'Inter', sans-serif;
+      font-size: .71rem;
+      font-weight: 400;
+      letter-spacing: .1em;
+      padding: .5rem 1.1rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background .2s, border-color .2s;
+      flex-shrink: 0;
+    }
+    .sponsor-cta:hover {
+      background: rgba(245,200,66,.18);
+      border-color: rgba(245,200,66,.5);
+    }
+
     /* ── Footer ── */
     .footer {
       margin-top: 2.5rem;
@@ -275,26 +646,165 @@
       h1 { font-size: 2rem; }
       .haiku-card { padding: 2.5rem 2rem 2rem; }
       .line { font-size: 1.25rem; }
+      .formation-card { padding: 1.8rem 1.5rem; }
+      .formation-title { font-size: 1.4rem; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .sponsor-card { flex-direction: column; text-align: center; }
+      .formation-features { gap: .8rem; }
     }
   </style>
 </head>
 <body>
-  <header class="header">
-    <span class="header-kana">俳句 · haiku</span>
-    <h1>Générateur</h1>
-    <span class="header-sub">Entrez un mot, recevez un poème</span>
-  </header>
 
-  <div class="input-row">
-    <input id="wordInput" type="text" placeholder="pluie, amour, café…" maxlength="30" />
-    <button id="genBtn">Générer</button>
+  <!-- ══════════════════════════════════════════════════════════
+       ADSENSE — Bannière haut de page (Leaderboard 728×90)
+       Remplacer data-ad-client et data-ad-slot par vos IDs
+       ══════════════════════════════════════════════════════════ -->
+  <div class="ad-slot ad-slot--top">
+    <span class="ad-label">publicité</span>
+    <ins class="adsbygoogle"
+         style="display:block;width:100%;min-height:90px"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="XXXXXXXXXX"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 
-  <div class="haiku-card" id="card">
-    <p class="empty-hint">Saisis un mot pour commencer</p>
-  </div>
+  <main class="main-content">
 
-  <p class="footer">5 · 7 · 5 syllabes</p>
+    <!-- ══ Générateur de Haïkus ══ -->
+    <header class="header">
+      <span class="header-kana">俳句 · haiku</span>
+      <h1>Générateur</h1>
+      <span class="header-sub">Entrez un mot, recevez un poème</span>
+    </header>
+
+    <div class="input-row">
+      <input id="wordInput" type="text" placeholder="pluie, amour, café…" maxlength="30" />
+      <button id="genBtn">Générer</button>
+    </div>
+
+    <div class="haiku-card" id="card">
+      <p class="empty-hint">Saisis un mot pour commencer</p>
+    </div>
+
+    <p class="footer">5 · 7 · 5 syllabes</p>
+
+    <!-- ══════════════════════════════════════════════════════════
+         MONETISATION 1 — FORMATION (revenus directs, priorité #1)
+         Remplacer href par l'URL de votre page de vente
+         ══════════════════════════════════════════════════════════ -->
+    <div class="section-sep"></div>
+
+    <section class="formation-section">
+      <p class="section-eyebrow">Formation</p>
+      <div class="formation-card">
+        <span class="formation-badge">Nouveau · Accès immédiat</span>
+        <h2 class="formation-title">Écrire avec intention :<br>de la page blanche au chef-d'œuvre</h2>
+        <p class="formation-desc">
+          6 modules vidéo, 40+ exercices pratiques et une communauté privée pour transformer vos mots en œuvres qui touchent.
+        </p>
+        <div class="formation-features">
+          <span class="formation-feat"><span class="feat-dot"></span>6 modules vidéo HD</span>
+          <span class="formation-feat"><span class="feat-dot"></span>Communauté privée</span>
+          <span class="formation-feat"><span class="feat-dot"></span>Accès à vie</span>
+          <span class="formation-feat"><span class="feat-dot"></span>Mises à jour incluses</span>
+        </div>
+        <a href="https://votresite.com/formation" class="formation-btn" target="_blank" rel="noopener">
+          Découvrir la formation →
+        </a>
+        <span class="formation-price">97€ · Paiement unique · Garantie 30 jours</span>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         MONETISATION 3 — AFFILIATION
+         Remplacer les href par vos liens d'affiliation
+         ══════════════════════════════════════════════════════════ -->
+    <div class="section-sep"></div>
+
+    <section class="tools-section">
+      <p class="section-eyebrow">Outils recommandés</p>
+      <div class="tools-grid">
+        <a href="https://notion.so" class="tool-card" target="_blank" rel="noopener sponsored">
+          <div class="tool-icon tool-icon--notion">N</div>
+          <div class="tool-info">
+            <p class="tool-name">Notion</p>
+            <p class="tool-desc">Organisez vos idées & projets créatifs</p>
+          </div>
+          <span class="tool-arrow">→</span>
+        </a>
+
+        <a href="https://canva.com" class="tool-card" target="_blank" rel="noopener sponsored">
+          <div class="tool-icon tool-icon--canva">C</div>
+          <div class="tool-info">
+            <p class="tool-name">Canva</p>
+            <p class="tool-desc">Créez des visuels impactants</p>
+          </div>
+          <span class="tool-arrow">→</span>
+        </a>
+
+        <a href="https://gumroad.com" class="tool-card" target="_blank" rel="noopener sponsored">
+          <div class="tool-icon tool-icon--gumroad">G</div>
+          <div class="tool-info">
+            <p class="tool-name">Gumroad</p>
+            <p class="tool-desc">Vendez vos créations en ligne</p>
+          </div>
+          <span class="tool-arrow">→</span>
+        </a>
+
+        <a href="https://beehiiv.com" class="tool-card" target="_blank" rel="noopener sponsored">
+          <div class="tool-icon tool-icon--beehiiv">Bee</div>
+          <div class="tool-info">
+            <p class="tool-name">Beehiiv</p>
+            <p class="tool-desc">Monétisez votre newsletter</p>
+          </div>
+          <span class="tool-arrow">→</span>
+        </a>
+      </div>
+      <p class="affiliate-note">Liens d'affiliation · Ces recommandations sont les nôtres</p>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         MONETISATION 4 — SPONSORING
+         Remplacer href par votre email de contact
+         ══════════════════════════════════════════════════════════ -->
+    <div class="section-sep"></div>
+
+    <section class="sponsor-section">
+      <p class="section-eyebrow">Partenaire de la semaine</p>
+      <div class="sponsor-card">
+        <div class="sponsor-logo-area">✦</div>
+        <div class="sponsor-text">
+          <p class="sponsor-label">Sponsorisé</p>
+          <p class="sponsor-name">Votre marque ici</p>
+          <p class="sponsor-desc">Touchez une audience créative &amp; engagée. Partenariats sur mesure.</p>
+        </div>
+        <a href="mailto:contact@votresite.com?subject=Sponsoring%20Ha%C3%AFku" class="sponsor-cta">
+          Devenir partenaire
+        </a>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════
+         ADSENSE — Bannière bas de page (Rectangle 336×280 ou auto)
+         Utiliser un data-ad-slot différent du banner haut
+         ══════════════════════════════════════════════════════════ -->
+    <div class="section-sep"></div>
+
+    <div class="ad-slot ad-slot--bottom">
+      <span class="ad-label">publicité</span>
+      <ins class="adsbygoogle"
+           style="display:block;width:100%;min-height:90px"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="YYYYYYYYYY"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+  </main>
 
   <script src="haiku.js"></script>
 </body>
