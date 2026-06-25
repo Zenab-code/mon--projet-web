@@ -6,7 +6,11 @@
   <title>Générateur de Haïkus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Google AdSense — remplace ca-pub-XXXXXXXXXXXXXXXX par ton Publisher ID -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,6 +18,7 @@
     :root {
       --bg:        #13111a;
       --surface:   #1e1a2e;
+      --surface2:  #231d38;
       --border:    rgba(255,255,255,.08);
       --border-hi: rgba(178,145,255,.45);
       --text:      #ede9f5;
@@ -21,6 +26,7 @@
       --accent:    #b291ff;
       --accent2:   #f0a8c8;
       --green:     #6ee7b7;
+      --gold:      #f5c842;
       --glow:      rgba(178,145,255,.18);
     }
 
@@ -30,14 +36,46 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       background: var(--bg);
       color: var(--text);
       font-family: 'Inter', sans-serif;
-      padding: 2.5rem 1.5rem;
-      /* subtle radial glow at top */
+      padding: 0 1.5rem 4rem;
       background-image:
         radial-gradient(ellipse 60% 40% at 50% -10%, rgba(178,145,255,.12) 0%, transparent 70%);
+    }
+
+    /* ── Ad label shared ── */
+    .ad-label {
+      font-size: .6rem;
+      letter-spacing: .18em;
+      color: var(--muted);
+      opacity: .4;
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: .3rem;
+    }
+
+    /* ════════════════════════════════════
+       TOP BANNER AD (AdSense leaderboard)
+       ════════════════════════════════════ */
+    .ad-banner-top {
+      width: 100%;
+      max-width: 728px;
+      padding: 1rem 0 .6rem;
+    }
+    .ad-banner-top ins {
+      display: block;
+      width: 100%;
+      min-height: 90px;
+    }
+
+    /* ── Main wrapper (centres existing content) ── */
+    .main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      padding: 2.5rem 0 0;
     }
 
     /* ── Header ── */
@@ -261,40 +299,454 @@
       padding: .5rem 0;
     }
 
+    /* ── Section separator ── */
+    .section-sep {
+      width: 100%;
+      max-width: 480px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-hi), transparent);
+      margin: 3.5rem auto;
+      opacity: .35;
+    }
+
+    /* ════════════════════════════════════
+       1. FORMATION CTA (ventes directes)
+       ════════════════════════════════════ */
+    .formation-cta {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(135deg, #1f1540 0%, #2a1f4a 100%);
+      border: 1px solid var(--border-hi);
+      border-radius: 20px;
+      padding: 2.2rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 0 60px rgba(178,145,255,.12), 0 24px 60px rgba(0,0,0,.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .formation-cta::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(178,145,255,.18), transparent 70%);
+      pointer-events: none;
+    }
+    .formation-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), #e0a500);
+      border-radius: 20px;
+      color: #13111a;
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .2em;
+      padding: .25rem .85rem;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .formation-cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: 1.65rem;
+      letter-spacing: .06em;
+      color: var(--text);
+      margin-bottom: .7rem;
+      line-height: 1.25;
+    }
+    .formation-cta p {
+      font-size: .85rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 1.4rem;
+    }
+    .formation-price {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: .4rem;
+      margin-bottom: 1.4rem;
+    }
+    .formation-price .amount {
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .formation-price .original {
+      font-size: .85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      opacity: .6;
+    }
+    .formation-price .currency {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+    .btn-formation {
+      display: inline-block;
+      background: linear-gradient(135deg, #f5c842, #e0a500);
+      border: none;
+      border-radius: 12px;
+      color: #13111a;
+      font-family: 'Inter', sans-serif;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      padding: .85rem 2rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity .2s, transform .15s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(245,200,66,.3);
+      width: 100%;
+      text-align: center;
+    }
+    .btn-formation:hover { opacity: .9; box-shadow: 0 6px 28px rgba(245,200,66,.45); }
+    .btn-formation:active { transform: scale(.97); }
+    .formation-guarantee {
+      font-size: .7rem;
+      color: var(--muted);
+      opacity: .55;
+      margin-top: .8rem;
+      letter-spacing: .06em;
+    }
+
+    /* ════════════════════════════════════
+       2. ADSENSE — rectangle in-content
+       ════════════════════════════════════ */
+    .ad-inline {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .ad-inline ins {
+      display: block;
+      min-height: 250px;
+    }
+
+    /* ════════════════════════════════════
+       3. AFFILIATION — outils business
+       ════════════════════════════════════ */
+    .affiliation {
+      width: 100%;
+      max-width: 480px;
+    }
+    .section-title {
+      font-size: .68rem;
+      letter-spacing: .3em;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 1.2rem;
+      opacity: .7;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .75rem;
+    }
+    .tool-card {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: .9rem 1.1rem;
+      text-decoration: none;
+      transition: border-color .25s, background .25s, transform .2s;
+    }
+    .tool-card:hover {
+      border-color: var(--border-hi);
+      background: var(--surface2);
+      transform: translateY(-2px);
+    }
+    .tool-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .tool-info {}
+    .tool-name {
+      font-size: .82rem;
+      font-weight: 400;
+      color: var(--text);
+      display: block;
+    }
+    .tool-desc {
+      font-size: .68rem;
+      color: var(--muted);
+      opacity: .7;
+      display: block;
+      margin-top: .15rem;
+    }
+    .tool-badge {
+      font-size: .58rem;
+      background: rgba(178,145,255,.12);
+      border: 1px solid rgba(178,145,255,.25);
+      border-radius: 6px;
+      color: var(--accent);
+      padding: .1rem .4rem;
+      margin-top: .25rem;
+      display: inline-block;
+      letter-spacing: .08em;
+    }
+    .affiliation-note {
+      font-size: .65rem;
+      color: var(--muted);
+      opacity: .4;
+      text-align: center;
+      margin-top: .9rem;
+      letter-spacing: .05em;
+    }
+
+    /* ════════════════════════════════════
+       4. SPONSORING
+       ════════════════════════════════════ */
+    .sponsor-section {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .sponsor-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2a1f4a, #3d2a6e);
+      border: 1px solid var(--border-hi);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+    .sponsor-content { flex: 1; min-width: 0; }
+    .sponsor-tag {
+      font-size: .6rem;
+      letter-spacing: .2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      opacity: .5;
+      display: block;
+      margin-bottom: .25rem;
+    }
+    .sponsor-name {
+      font-size: .88rem;
+      font-weight: 400;
+      color: var(--text);
+      display: block;
+    }
+    .sponsor-desc {
+      font-size: .72rem;
+      color: var(--muted);
+      opacity: .7;
+      line-height: 1.45;
+      margin-top: .2rem;
+      display: block;
+    }
+    .btn-sponsor {
+      background: transparent;
+      border: 1px solid var(--border-hi);
+      border-radius: 10px;
+      color: var(--accent);
+      font-family: 'Inter', sans-serif;
+      font-size: .75rem;
+      font-weight: 400;
+      letter-spacing: .06em;
+      padding: .4rem .9rem;
+      cursor: pointer;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: background .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .btn-sponsor:hover {
+      background: rgba(178,145,255,.08);
+    }
+
     /* ── Footer ── */
     .footer {
-      margin-top: 2.5rem;
+      margin-top: 3rem;
       font-size: .7rem;
       color: var(--muted);
       opacity: .35;
       letter-spacing: .1em;
+      text-align: center;
+    }
+
+    /* ── Ad bottom banner ── */
+    .ad-banner-bottom {
+      width: 100%;
+      max-width: 728px;
+      margin-top: 2.5rem;
+    }
+    .ad-banner-bottom ins {
+      display: block;
+      width: 100%;
+      min-height: 90px;
     }
 
     /* ── Responsive ── */
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       h1 { font-size: 2rem; }
       .haiku-card { padding: 2.5rem 2rem 2rem; }
       .line { font-size: 1.25rem; }
+      .formation-cta { padding: 1.8rem 1.5rem; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .sponsor-section { flex-wrap: wrap; }
+      .btn-sponsor { width: 100%; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <header class="header">
-    <span class="header-kana">俳句 · haiku</span>
-    <h1>Générateur</h1>
-    <span class="header-sub">Entrez un mot, recevez un poème</span>
-  </header>
 
-  <div class="input-row">
-    <input id="wordInput" type="text" placeholder="pluie, amour, café…" maxlength="30" />
-    <button id="genBtn">Générer</button>
+  <!-- ══ AdSense — bannière haute (728×90) ══
+       Remplace data-ad-client et data-ad-slot par tes valeurs réelles -->
+  <div class="ad-banner-top">
+    <p class="ad-label">Publicité</p>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="1111111111"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 
-  <div class="haiku-card" id="card">
-    <p class="empty-hint">Saisis un mot pour commencer</p>
+  <!-- ══ Contenu principal ══ -->
+  <main class="main">
+    <header class="header">
+      <span class="header-kana">俳句 · haiku</span>
+      <h1>Générateur</h1>
+      <span class="header-sub">Entrez un mot, recevez un poème</span>
+    </header>
+
+    <div class="input-row">
+      <input id="wordInput" type="text" placeholder="pluie, amour, café…" maxlength="30" />
+      <button id="genBtn">Générer</button>
+    </div>
+
+    <div class="haiku-card" id="card">
+      <p class="empty-hint">Saisis un mot pour commencer</p>
+    </div>
+
+    <p class="footer">5 · 7 · 5 syllabes</p>
+  </main>
+
+  <div class="section-sep"></div>
+
+  <!-- ══ 1. VENTES DIRECTES — Formation ══ -->
+  <div class="formation-cta">
+    <span class="formation-badge">Formation</span>
+    <h2>Maîtrise l'écriture créative en 30 jours</h2>
+    <p>Haïkus, nouvelles, storytelling — apprends les techniques des auteurs qui captent leur audience et monétisent leur plume.</p>
+    <div class="formation-price">
+      <span class="currency">€</span>
+      <span class="amount">97</span>
+      <span class="original">197 €</span>
+    </div>
+    <!-- Remplace # par l'URL de ta page de vente -->
+    <a href="#" class="btn-formation">Accéder à la formation →</a>
+    <p class="formation-guarantee">Satisfait ou remboursé 30 jours · Accès à vie</p>
   </div>
 
-  <p class="footer">5 · 7 · 5 syllabes</p>
+  <div class="section-sep"></div>
+
+  <!-- ══ 2. ADSENSE — rectangle in-content (300×250) ══
+       Remplace data-ad-client et data-ad-slot par tes valeurs réelles -->
+  <div class="ad-inline">
+    <p class="ad-label">Publicité</p>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="2222222222"
+         data-ad-format="rectangle"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ══ 3. AFFILIATION — Outils business ══ -->
+  <div class="affiliation">
+    <p class="section-title">Outils recommandés</p>
+    <div class="tools-grid">
+
+      <!-- Remplace href="#" par ton lien affilié Notion -->
+      <a href="#" class="tool-card" target="_blank" rel="noopener noreferrer">
+        <span class="tool-icon">📝</span>
+        <div class="tool-info">
+          <span class="tool-name">Notion</span>
+          <span class="tool-desc">Organise tes projets d'écriture</span>
+          <span class="tool-badge">Essai gratuit</span>
+        </div>
+      </a>
+
+      <!-- Remplace href="#" par ton lien affilié Canva -->
+      <a href="#" class="tool-card" target="_blank" rel="noopener noreferrer">
+        <span class="tool-icon">🎨</span>
+        <div class="tool-info">
+          <span class="tool-name">Canva</span>
+          <span class="tool-desc">Crée des visuels pour tes contenus</span>
+          <span class="tool-badge">Essai gratuit</span>
+        </div>
+      </a>
+
+      <!-- Remplace href="#" par ton lien affilié ConvertKit/Brevo -->
+      <a href="#" class="tool-card" target="_blank" rel="noopener noreferrer">
+        <span class="tool-icon">📧</span>
+        <div class="tool-info">
+          <span class="tool-name">Brevo</span>
+          <span class="tool-desc">Newsletters & email marketing</span>
+          <span class="tool-badge">Gratuit jusqu'à 300/j</span>
+        </div>
+      </a>
+
+      <!-- Remplace href="#" par ton lien affilié Gumroad/Lemon Squeezy -->
+      <a href="#" class="tool-card" target="_blank" rel="noopener noreferrer">
+        <span class="tool-icon">💳</span>
+        <div class="tool-info">
+          <span class="tool-name">Lemon Squeezy</span>
+          <span class="tool-desc">Vends tes formations & ebooks</span>
+          <span class="tool-badge">0 € pour démarrer</span>
+        </div>
+      </a>
+
+    </div>
+    <p class="affiliation-note">Liens affiliés · Je gagne une commission sans surcoût pour toi</p>
+  </div>
+
+  <div class="section-sep"></div>
+
+  <!-- ══ 4. SPONSORING ══
+       Remplace par les infos de ton sponsor réel, ou retire ce bloc s'il n'y en a pas encore -->
+  <div class="sponsor-section">
+    <div class="sponsor-logo">✦</div>
+    <div class="sponsor-content">
+      <span class="sponsor-tag">Partenaire</span>
+      <span class="sponsor-name">Ton sponsor ici</span>
+      <span class="sponsor-desc">Une marque alignée avec ton audience créative. Contacte-moi pour un partenariat sur-mesure.</span>
+    </div>
+    <!-- Remplace # par ton lien de contact ou page de sponsoring -->
+    <a href="#" class="btn-sponsor">Devenir sponsor</a>
+  </div>
+
+  <!-- ══ AdSense — bannière basse (728×90) ══
+       Remplace data-ad-client et data-ad-slot par tes valeurs réelles -->
+  <div class="ad-banner-bottom">
+    <p class="ad-label">Publicité</p>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="3333333333"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
 
   <script src="haiku.js"></script>
 </body>
